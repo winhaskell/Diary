@@ -1,0 +1,279 @@
+:root {
+  --bg-paper: #faf8f5;         /* 温润暖白手账底色 */
+  --bg-card: #ffffff;          /* 卡片纯白纸面 */
+  --bg-subtle: #f3efe9;        /* 淡米灰辅助底色 */
+  --text-ink: #2c2825;         /* 炭墨主文字 */
+  --text-muted: #78716c;       /* 暖灰日期与坐标 */
+  --accent-warm: #9a5b36;      /* 焦糖陶棕点缀 */
+  --border-warm: #e7e2da;      /* 细腻纸张分割线 */
+  --shadow-journal: 0 6px 24px -6px rgba(44, 40, 37, 0.06);
+  --font-serif: "Georgia", "Noto Serif SC", "Songti SC", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= 顶栏设计 ================= */
+.journal-header {
+  border-bottom: 1px solid var(--border-warm);
+  background: rgba(250, 248, 245, 0.85);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-title h1 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-ink);
+}
+
+.brand-title .subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--border-warm);
+  color: var(--text-ink);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ghost-btn:hover {
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+  background: var(--bg-card);
+}
+
+/* ================= 隐藏撰写抽屉 ================= */
+.editor-drawer {
+  max-width: 720px;
+  width: 100%;
+  margin: 20px auto 0;
+  padding: 0 24px;
+  transition: all 0.3s ease;
+}
+
+.editor-drawer.hidden {
+  display: none;
+}
+
+.editor-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow-journal);
+}
+
+.editor-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  color: var(--accent-warm);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-warm);
+  border-radius: 8px;
+  background: var(--bg-paper);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--text-ink);
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent-warm);
+  background: var(--bg-card);
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-secondary, .btn-primary {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s;
+}
+
+.btn-secondary {
+  background: var(--bg-subtle);
+  color: var(--text-ink);
+}
+
+.btn-primary {
+  background: var(--accent-warm);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+
+.helper-tip {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ================= 单栏手账阅读流 ================= */
+.journal-container {
+  flex: 1;
+  max-width: 720px;
+  width: 100%;
+  margin: 36px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.diary-entry {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow-journal);
+  transition: transform 0.25s ease;
+}
+
+.diary-entry:hover {
+  transform: translateY(-2px);
+}
+
+.entry-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-warm);
+}
+
+/* 拍立得质感图片框 */
+.entry-photo-wrap {
+  margin-bottom: 18px;
+  padding: 8px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+}
+
+.entry-photo {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.entry-text {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  color: var(--text-ink);
+  white-space: pre-line;
+  letter-spacing: 0.3px;
+}
+
+/* ================= 居中品牌页脚 ================= */
+.site-footer {
+  width: 100%;
+  margin-top: 48px;
+  padding: 28px 24px;
+  border-top: 1px solid var(--border-warm);
+  background-color: var(--bg-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 720px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-brand {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer-credit {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.footer-credit a {
+  color: var(--accent-warm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-credit a:hover {
+  text-decoration: underline;
+}
+
+.footer-credit .divider {
+  margin: 0 8px;
+  color: var(--border-warm);
+}
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+  .diary-entry { padding: 22px 20px; }
+}
