@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Fragments | Alan's Digital Journal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 极简手账顶栏 -->
+  <header class="journal-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <h1>Daily Fragments</h1>
+        <span class="subtitle">只言片语 · 光影与思考</span>
+      </div>
+      <!-- 右上角轻量级写日记触发按钮 -->
+      <button id="toggle-editor-btn" class="ghost-btn">+ 记一笔</button>
+    </div>
+  </header>
+
+  <!-- 隐藏式快速撰写抽屉（点击右上角“+ 记一笔”展开） -->
+  <section id="editor-drawer" class="editor-drawer hidden">
+    <div class="editor-card">
+      <h3>记录此刻灵感</h3>
+      <div class="form-row">
+        <input type="text" id="entry-location" placeholder="坐标（如：东京 · 品川 / 咖啡馆）">
+        <input type="text" id="entry-image" placeholder="图片路径（可选，如：images/coffee.jpg）">
+      </div>
+      <textarea id="entry-text" rows="3" placeholder="写下今天的几句话或一段感悟..."></textarea>
+      <div class="editor-actions">
+        <button id="preview-add-btn" class="btn-secondary">添加到当前预览</button>
+        <button id="export-js-btn" class="btn-primary">⬇ 导出最新 diary-data.js</button>
+      </div>
+      <p class="helper-tip">💡 提示：点击导出后，用下载的 <code>diary-data.js</code> 替换本地同名文件即可永久更新。</p>
+    </div>
+  </section>
+
+  <!-- 单栏居中阅读时间轴 -->
+  <main class="journal-container" id="journal-feed"></main>
+
+  <!-- 居中品牌页脚（与图灵费曼咨询保持视觉统一） -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-brand">Alan's Digital Garden · Minimalist Journal</p>
+      <p class="footer-credit">
+        设计与开发 : <a href="http://chenmujun.cn" target="_blank" rel="noopener noreferrer">Alan Chen</a> 
+        <span class="divider">|</span> 
+        Powered by <a href="http://chenmujun.cn" target="_blank" rel="noopener noreferrer">Turing &amp; Feynman Consulting</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/diary-data.js"></script>
+  <script src="js/diary-app.js"></script>
+</body>
+</html>
